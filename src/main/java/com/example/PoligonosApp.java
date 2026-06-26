@@ -125,8 +125,15 @@ public class PoligonosApp extends Application {
     /// @return uma lista de String indicando se o polígono é um "quadrilátero" (quadrado ou retângulo),
     /// "triângulo", "pentágono", "hexágono" ou apenas um "polígono" geral quando tiver mais de 6 lados.
     protected List<String> tipoPoligonos(){
-        // TODO Apague esta linha e a próxima e implemente seu código
-        return List.of();
+        return pontosPoligonos.stream()
+            .map(lista -> {
+                long count = lista.size();
+                if (count == 3) return "Triângulo";
+                if (count == 4) return "Quadrilátero";
+                if (count == 5) return "Pentágono";
+                if (count == 6) return "Hexágono";
+                return "Polígono";
+            }).toList();
     }
 
     /// Calcula o perímetro de cada polígono.
