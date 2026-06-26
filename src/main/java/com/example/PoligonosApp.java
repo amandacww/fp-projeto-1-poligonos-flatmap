@@ -166,8 +166,11 @@ public class PoligonosApp extends Application {
     ///
     /// @return uma lista contendo o perímetro de cada polígono
     protected List<Double> perimetros(){
-        // TODO Apague esta linha e a próxima e implemente seu código
-        return List.of();
+        return pontosPoligonos.stream()
+            .map(lista -> lista.stream()
+                .reduce(lista.get(lista.size()-1), (p1, p2) -> new Point(p1, p2))
+                .distance()
+            ).toList();
     }
 }
 
